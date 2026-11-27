@@ -3,9 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AE4AI Network</title>
-<meta name="description" content="The Asia-Europe for Artificial Intelligence (AE4AI) Network connects academics and higher education leaders across Asia and Europe on AI governance, AI in education, AI for sustainable development and lifelong learning.">
+<title>AE4AI Network | Asia-Europe for Artificial Intelligence</title>
+<meta name="description" content="The Asia-Europe for Artificial Intelligence (AE4AI) Network connects 245 academics and higher education leaders in 42 countries on AI governance, AI in education, AI for sustainable development and lifelong learning. A spin-off of the ASEF Higher Education Innovation Laboratory (ASEFInnoLab).">
+<meta name="keywords" content="AE4AI, AE4AI Network, Asia-Europe for Artificial Intelligence, ASEF, ASEFInnoLab, AI governance, AI in education, AI for sustainable development, higher education, white papers">
+<link rel="canonical" href="https://ae4ai.org/">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AE4AI Network">
+<meta property="og:title" content="AE4AI Network | Asia-Europe for Artificial Intelligence">
+<meta property="og:description" content="A network of academics and higher education leaders across Asia and Europe working on AI governance, AI in education and AI for sustainable development.">
+<meta property="og:url" content="https://ae4ai.org/">
+<meta property="og:image" content="https://ae4ai.org/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AE4AI Network | Asia-Europe for Artificial Intelligence">
+<meta name="twitter:description" content="Academics and higher education leaders across Asia and Europe working together on AI in higher education.">
+<meta name="twitter:image" content="https://ae4ai.org/assets/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"AE4AI Network","alternateName":["Asia-Europe for Artificial Intelligence Network","Asia-Europe for AI Network","AE4AI"],"url":"https://ae4ai.org/","logo":"https://ae4ai.org/assets/ae4ai-logo.png","foundingDate":"2023-10-26","foundingLocation":"Shanghai, China","description":"A network of academics and higher education leaders from Asia and Europe working on AI governance, AI in education, AI for sustainable development and AI for lifelong learning, founded at the 4th ASEF Higher Education Innovation Laboratory (ASEFInnoLab4).","parentOrganization":{"@type":"Organization","name":"Asia-Europe Foundation (ASEF)","url":"https://asef.org"},"email":"innolab@asef.org","sameAs":["https://asef.org/projects/asia-europe-for-artificial-intelligence-ae4ai-network/","https://www.asiaeurope4ai.org/"]}
+</script>
 <link rel="icon" href="assets/ae4ai-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -264,6 +281,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
   </div>
 </header>
 
+<noscript><div class="wrap" style="padding:16px 0">The AE4AI Network (Asia-Europe for Artificial Intelligence) website needs JavaScript for the member map, white papers and insights. Contact the secretariat at innolab@asef.org.</div></noscript>
 <main id="main">
 <!-- HOME -->
 <section class="view" id="v-home" data-view="home">
@@ -667,7 +685,7 @@ const route = () => {
   $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded','false');
   if (views.includes(h) || !h) window.scrollTo(0,0);
   if (v === 'members') requestAnimationFrame(drawMap);
-  document.title = v === 'home' ? 'AE4AI Network' : `${document.querySelector(`#menu a[href="#${v}"]`)?.textContent || ''} · AE4AI Network`;
+  document.title = v === 'home' ? 'AE4AI Network | Asia-Europe for Artificial Intelligence' : `${document.querySelector(`#menu a[href="#${v}"]`)?.textContent || ''} · AE4AI Network`;
 };
 window.addEventListener('hashchange', route);
 $('#burger').addEventListener('click', () => { const o = $('#menu').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
