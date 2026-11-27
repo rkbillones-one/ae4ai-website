@@ -147,7 +147,7 @@ ol.papers .n{font-size:22px;font-weight:700;color:var(--orange)}
 ol.papers h4{font-size:17px;font-weight:600;line-height:1.3}
 ol.papers p{font-size:15px;color:var(--grey);margin-top:6px}
 .authors{font-size:14px;margin-top:8px;color:var(--grey)}
-.authors .m{color:var(--blue);font-weight:600}
+.authors .m,.people .m{color:var(--blue);font-weight:600;text-decoration:none}.authors a.m:hover,.people a.m:hover{text-decoration:underline}
 
 /* timeline */
 .tl{position:relative;margin:0;padding:0;list-style:none}
@@ -170,7 +170,8 @@ ol.papers p{font-size:15px;color:var(--grey);margin-top:6px}
 .map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media(max-width:980px){.map-wrap{grid-template-columns:1fr}}
 .mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;position:relative}
-.fig{position:relative;min-height:300px;aspect-ratio:1.55;overflow:hidden;border-radius:10px}
+.fig{position:relative;width:100%;aspect-ratio:1.55;overflow:hidden;border-radius:10px}
+@media(max-width:600px){.fig{aspect-ratio:1.1}.mapcard{padding:10px}}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .land{fill:#E9EEF2;stroke:var(--bg);stroke-width:.6}
 .land.has{cursor:pointer;stroke:var(--bg);stroke-width:.7}
@@ -234,8 +235,10 @@ ol.papers p{font-size:15px;color:var(--grey);margin-top:6px}
 .statement li{margin:5px 0}
 .statement .act{margin-top:auto;font-size:14.5px;padding:10px 12px;border-radius:8px;background:var(--alt);color:var(--ink)}
 .founders{display:flex;flex-wrap:wrap;gap:8px}
-.founders span{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.founders span i{font-style:normal;color:var(--grey);margin-left:6px}
+.founders span,.founders a{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+.founders a:hover{border-color:var(--blue);color:var(--blue)}
+.founders a b{font-weight:500;color:var(--blue)}
+.founders span i,.founders a i{font-style:normal;color:var(--grey);margin-left:6px}
 .stick{position:sticky;top:96px}@media(max-width:860px){.stick{position:static}}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
@@ -311,7 +314,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
 
   <div class="band alt">
     <div class="wrap">
-      <div class="sec-head"><div><span class="kicker">Flagship outputs</span><h2>White papers for university leaders</h2><p class="lead">Three white papers from ASEFInnoLab5 (2025) and a nine-paper collection on AI for Good from ASEFInnoLab7 (2026).</p></div><a class="btn ghost" href="#white-papers">See all white papers</a></div>
+      <div class="sec-head"><div><span class="kicker">Flagship outputs</span><h2>White papers for university leaders</h2><p class="lead">Three white papers developed during ASEFInnoLab5 (2024) and published in February 2025, and a nine-paper collection on AI for Good from ASEFInnoLab7 (2026).</p></div><a class="btn ghost" href="#white-papers">See all white papers</a></div>
       <div class="grid g4" id="home-wp"></div>
     </div>
   </div>
@@ -339,7 +342,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
         <p>AE4AI is a highly collaborative network focused on artificial intelligence discourse in higher education. It was set up by 20 academics and higher education managers who took part in ASEFInnoLab4 (23–28 October 2023), hosted by Fudan University alongside the Shanghai Forum under the theme “Universities' Role in Teaching AI Skills and Entrepreneurship”.</p>
         <p>The founders co-created a Joint Statement that set out action lines in three subthemes: AI governance, AI in education and AI for sustainable development. The network pursues them through peer-to-peer collaboration, with one contact person for Asia and one for Europe in each working group.</p>
         <p class="quote">The network builds bridges between academics and regulators.</p>
-        <p>Every later ASEFInnoLab cohort has been invited to join. By 2026 the network counts <b id="ab-n"></b> registered members from <b id="ab-c"></b> countries, organised into four working groups. Its project period with ASEF runs from October 2023 to October 2030.</p>
+        <p>Every later ASEFInnoLab cohort has been invited to join. By 2026 the network counts <b id="ab-n"></b> registered members from <b id="ab-c"></b> countries, organised into four working groups. ASEF lists the network's project period as 26 October 2023 to 26 October 2030 on its <a href="https://asef.org/projects/asia-europe-for-artificial-intelligence-ae4ai-network/">AE4AI project page</a>.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn primary" href="https://asef.org/wp-content/uploads/2023/10/231028_AE4AI-Draft-Joint-Statement.pdf">Read the Joint Statement</a><a class="btn ghost" href="https://asef.org/projects/asia-europe-for-artificial-intelligence-ae4ai-network/">ASEF project page</a></div>
       </div>
       <div class="card">
@@ -367,7 +370,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
   </div>
   <div class="band">
     <div class="wrap">
-      <div class="sec-head"><div><span class="kicker">Where it started</span><h2>Founding members</h2><p class="lead">The founding cohort of ASEFInnoLab4, with colleagues from the Asia-Europe Foundation.</p></div></div>
+      <div class="sec-head"><div><span class="kicker">Where it started</span><h2>Founding members</h2><p class="lead">The founding cohort of ASEFInnoLab4, with colleagues from the Asia-Europe Foundation. Select a name to see the member's entry in the directory.</p></div></div>
       <div class="founders" id="founders"></div>
     </div>
   </div>
@@ -384,7 +387,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
   <div class="page-hero"><div class="wrap"><span class="kicker">White papers</span><h1>Strategic advice for university leaders and policymakers</h1><p class="lead">Co-created by mixed Asia-Europe teams through the ASEFInnoLab series and published by the Asia-Europe Foundation. Names in blue are AE4AI members.</p></div></div>
   <div class="band">
     <div class="wrap">
-      <div class="sec-head"><div><span class="kicker">ASEFInnoLab5 · launched 19 February 2025</span><h2>Navigating AI innovation ecosystems</h2><p class="lead">One white paper for each of AE4AI's founding thematic areas.</p></div></div>
+      <div class="sec-head"><div><span class="kicker">ASEFInnoLab5 (2024) · published 19 February 2025</span><h2>Navigating AI innovation ecosystems</h2><p class="lead">One white paper for each of AE4AI's founding thematic areas.</p></div></div>
       <div id="wp2025"></div>
     </div>
   </div>
@@ -405,6 +408,8 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
         <div class="card"><span class="tag t-EDU" style="align-self:start">Book · Springer</span><h3>The Role of Universities in an AI-Driven Future</h3><p>ASEFInnoLab6 conference proceedings, Lecture Notes in Educational Technology. Co-edited by AE4AI members. Due 17 December 2026.</p><div class="foot"><a class="btn ghost sm" href="https://link.springer.com/book/9789819257430">View on SpringerLink</a></div></div>
         <div class="card"><span class="tag t-SD" style="align-self:start">Collection · 2024</span><h3>ASEFInnoLab5 Position Papers</h3><p>16 position papers imagining universities' role in AI innovation ecosystems by 2060, in 156 pages.</p><div class="foot"><a class="btn ghost sm" href="https://asef.org/publications/asefinnolab5-positionpapers-publication">View publication</a></div></div>
         <div class="card"><span class="tag t-GOV" style="align-self:start">Paper · arXiv</span><h3>AI Governance in Higher Education: a course design</h3><p>Weuts, Bleher, Bleher, Flores, Guo, Pujszo and Almási (2025) propose an interdisciplinary AI governance curriculum.</p><div class="foot"><a class="btn ghost sm" href="https://arxiv.org/abs/2509.06176">Read on arXiv</a></div></div>
+        <div class="card"><span class="tag t-EDU" style="align-self:start">Manifesto · ASEFInnoLab6</span><h3>The Shanghai Manifesto</h3><p>13 principles on universities' role in developing skills for an AI-powered future, co-created by 24 cohort members in Shanghai (published 28 November 2025).</p><div class="foot"><a class="btn ghost sm" href="https://asef.org/publications/asefinnolab6-shanghai-manifesto/">Download</a><a class="btn ghost sm" href="https://asef.org/news/asefinnolab6-shanghai-manifesto/">Announcement</a></div></div>
+        <div class="card"><span class="tag t-LL" style="align-self:start">Manifesto · ASEFInnoLab6</span><h3>The Košice Manifesto</h3><p>Ten principles for human-centred AI in higher education from the Košice cohort (published 16 February 2026).</p><div class="foot"><a class="btn ghost sm" href="https://asef.org/publications/asefinnolab6-kosice-manifesto/">Download</a><a class="btn ghost sm" href="https://asef.org/news/asefinnolab6-kosice-manifesto/">Announcement</a></div></div>
         <div class="card"><span class="tag t-LL" style="align-self:start">Founding document</span><h3>Joint Statement of the AE4AI Network</h3><p>The founding statement on universities' role in AI innovation ecosystems, Shanghai, 26 October 2023.</p><div class="foot"><a class="btn ghost sm" href="https://asef.org/wp-content/uploads/2023/10/231028_AE4AI-Draft-Joint-Statement.pdf">Read the statement</a></div></div>
         <div class="card"><span class="tag t-GOV" style="align-self:start">Paper · SSRN</span><h3>AI Governance white paper, SMU Centre for Digital Law series</h3><p>The ASEFInnoLab white paper on AI governance as a citable working paper.</p><div class="foot"><a class="btn ghost sm" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5419114">View on SSRN</a></div></div>
       </div>
@@ -435,7 +440,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
         <div class="card">
           <span class="kicker" style="margin:0">ASEFInnoLab6 · 2025</span>
           <h3>Universities' Role in Developing Skills for an AI-Powered Future</h3>
-          <p>AE4AI members joined the online phase and the three onsite conferences. The goals were academic papers for a Springer volume and micro-credential programmes.</p>
+          <p>AE4AI members joined the online phase and the three onsite conferences. The goals were academic papers for a Springer volume and micro-credential programmes, and the cohorts also produced the Shanghai and Košice Manifestos.</p>
           <div id="il6stops" style="display:grid;gap:10px;margin-top:6px"></div>
           <h4 style="font-size:15px;margin-top:10px">Micro-credential prototypes from Manila</h4>
           <ol id="il6micro" style="margin:0;padding-left:20px;font-size:14.5px;color:var(--grey)"></ol>
@@ -482,6 +487,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
   <div class="band" style="padding-top:24px">
     <div class="wrap">
       <div class="filters" id="typechips" role="group" aria-label="Filter by type"></div>
+      <div class="filters" id="themechips" role="group" aria-label="Filter by thematic area"></div>
       <div class="filters">
         <input type="search" id="iq" placeholder="Search insights" aria-label="Search insights">
         <select id="isort" aria-label="Sort"><option value="new">Newest first</option><option value="reads">Most read</option></select>
@@ -527,8 +533,7 @@ footer.foot{border-top:1px solid var(--line);background:var(--alt);padding:44px 
 <script src="js/map-vendor.js"></script>
 <script>
 {
-/* Set to false once posting times and read counts come from real analytics. */
-const SAMPLE_METRICS = true;
+const AB_NS = (window.AE4AI_ANALYTICS || {}).abacus || '', AB = 'https://abacus.jasoncameron.dev';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -553,7 +558,14 @@ const wgCount = id => M.filter(m => m.wg.includes(id)).length;
 const nAsia = M.filter(m => m.r === 'Asia').length, nEu = M.length - nAsia;
 const normName = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean).sort().join(' ');
 const memberSet = new Set(M.map(m => normName(m.n)));
-const isMember = n => memberSet.has(normName(n));
+const isMember = n => !!findMember(n);
+function findMember(n) {
+  const t = normName(n).split(' '); if (!t[0]) return null;
+  let m = M.find(x => normName(x.n) === t.join(' '));
+  if (!m) m = M.find(x => { const u = normName(x.n).split(' '); const [a,b] = u.length <= t.length ? [u,t] : [t,u]; return a.length >= 2 && a.every(w => b.includes(w)); });
+  return m || null;
+}
+const memLink = (label, n) => { const m = findMember(n); return m ? `<a class="m" href="#members" data-member="${esc(m.n)}">${esc(label)}</a>` : esc(label); };
 
 /* --- stats --- */
 $('#stats').innerHTML = [[M.length,'registered members'],[countries.length,'countries'],[4,'working groups'],[12,'white papers since 2025'],[7,'ASEFInnoLab editions']].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -581,38 +593,59 @@ $('#wg-full').innerHTML = WG.map(w => wgCard(w,true)).join('');
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICON[el.dataset.icon]);
 
 /* --- white papers --- */
-const names = (arr) => arr.map(n => { const nm = n.split(' — ')[0]; return isMember(nm) ? `<span class="m">${esc(n)}</span>` : esc(n); }).join(', ');
-$('#home-wp').innerHTML = window.AE4AI_WP2025.map(p => `<a class="card" href="#white-papers" style="text-decoration:none;padding:16px"><img src="${p.cover}" alt="" style="border-radius:6px;border:1px solid var(--line);aspect-ratio:.707;object-fit:cover;object-position:top"><span class="tag t-${p.wg}" style="align-self:start">2025</span><h3>${esc(p.title)}</h3></a>`).join('') + `<a class="card" href="#white-papers" style="text-decoration:none;padding:16px"><img src="assets/cover-il7.jpg" alt="" style="border-radius:6px;aspect-ratio:.707;object-fit:cover;object-position:top"><span class="tag t-EDU" style="align-self:start">2026 · 9 papers</span><h3>AI for Good collection</h3></a>`;
+const names = (arr) => arr.map(n => memLink(n, n.split(' — ')[0])).join(', ');
+$('#home-wp').innerHTML = window.AE4AI_WP2025.map(p => `<a class="card" href="#white-papers" style="text-decoration:none;padding:16px"><img src="${p.cover}" alt="" style="border-radius:6px;border:1px solid var(--line);aspect-ratio:.707;object-fit:cover;object-position:top"><span class="tag t-${p.wg}" style="align-self:start">ASEFInnoLab5 · 2024 · published 2025</span><h3>${esc(p.title)}</h3></a>`).join('') + `<a class="card" href="#white-papers" style="text-decoration:none;padding:16px"><img src="assets/cover-il7.jpg" alt="" style="border-radius:6px;aspect-ratio:.707;object-fit:cover;object-position:top"><span class="tag t-EDU" style="align-self:start">ASEFInnoLab7 · 2026 · 9 papers</span><h3>AI for Good collection</h3></a>`;
 $('#wp2025').innerHTML = window.AE4AI_WP2025.map(p => `<article class="wp" id="wp-${p.id}"><img src="${p.cover}" alt="Cover: ${esc(p.full)}"><div><span class="tag t-${p.wg}">${esc(WGN[p.wg])} · ${p.pages} pages</span><h3>${esc(p.title)}</h3><p class="full">${esc(p.full)}</p><p>${esc(p.summary)}</p><ul>${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="people"><b>Lead authors:</b> ${names(p.leads)}</p><p class="people"><b>Contributing authors:</b> ${names(p.contributors)}</p><div class="foot"><a class="btn primary sm" href="${p.pdf}">Download PDF</a><a class="btn ghost sm" href="${p.url}">ASEF publication page</a>${p.doi ? `<a class="btn ghost sm" href="${p.doi}">DOI</a>` : ''}</div></div></article>`).join('');
 $('#wp2026').innerHTML = window.AE4AI_WP2026.map(p => `<li><span class="n">${p.n}</span><div><h4>${esc(p.title)}</h4><p>${esc(p.take)}</p><div class="authors">${names(p.authors)} · p. ${p.p}</div></div></li>`).join('');
 
 /* --- founders --- */
-$('#founders').innerHTML = window.AE4AI_FOUNDERS.map(([c,n]) => `<span>${esc(n)}<i>${esc(c)}</i></span>`).join('');
+$('#founders').innerHTML = window.AE4AI_FOUNDERS.map(([c,n]) => { const m = c === 'ASEF' ? null : findMember(n); return m ? `<a href="#members" data-member="${esc(m.n)}"><b>${esc(n)}</b><i>${esc(c)}</i></a>` : `<span>${esc(n)}<i>${esc(c)}</i></span>`; }).join('');
 
 /* --- InnoLab timeline --- */
-$('#tl').innerHTML = window.AE4AI_EDITIONS.slice().reverse().map(e => `<li class="${e.ae4ai ? 'ae' : ''}"><div class="dot">${e.ed}</div><div class="body"><h3>${esc(e.theme)}</h3><div class="meta">ASEFInnoLab${e.ed} · ${esc(e.when)} · ${esc(e.where)}</div><div class="meta">${esc(e.partners)}</div>${e.ae4ai ? `<div class="ae4ai">${esc(e.ae4ai)}</div>` : ''}<div class="links"><a href="${e.url}">Project page</a>${(e.links||[]).map(([t,u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div></div></li>`).join('');
-$('#il6stops').innerHTML = window.AE4AI_IL6.stops.map(s => `<div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px"><b style="color:var(--navy)">${esc(s.city)}, ${esc(s.country)}</b> <span class="small muted">· ${esc(s.when)} · ${esc(s.host)}</span><div class="small muted" style="margin-top:4px">${esc(s.what)}</div></div>`).join('');
+$('#tl').innerHTML = window.AE4AI_EDITIONS.slice().reverse().map(e => `<li class="${e.ae4ai ? 'ae' : ''}"><div class="dot">${e.ed}</div><div class="body"><h3>${esc(e.theme)}</h3><div class="meta">ASEFInnoLab${e.ed} · ${esc(e.when)} · ${esc(e.where)}</div><div class="meta">${esc(e.partners)}</div>${e.ae4ai ? `<div class="ae4ai">${esc(e.ae4ai)}</div>` : ''}${e.out ? `<p class="small" style="margin-top:8px"><b style="color:var(--navy)">Outputs:</b> <span class="muted">${esc(e.out)}</span></p>` : ''}<div class="links"><a href="${e.url}">Project page</a>${(e.links||[]).map(([t,u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div></div></li>`).join('');
+$('#il6stops').innerHTML = window.AE4AI_IL6.stops.map(s => `<div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px"><b style="color:var(--navy)">${esc(s.city)}, ${esc(s.country)}</b> <span class="small muted">· ${esc(s.when)} · ${esc(s.host)}</span><div class="small muted" style="margin-top:4px">${esc(s.what)}</div>${(s.links||[]).length ? `<div class="small" style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px">${s.links.map(([t,u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</div>` : ''}</div>`).join('');
 $('#il6micro').innerHTML = window.AE4AI_IL6.micro.map(t => `<li style="margin:4px 0">${esc(t)}</li>`).join('');
 
 /* --- insights --- */
 const INS = window.AE4AI_INSIGHTS;
 const TYPES = ['All','Article','Publication','Policy','Event','Training','Project'];
 const TL = {All:'All',Article:'Articles',Publication:'Publications',Policy:'Policy engagement',Event:'Events',Training:'Training',Project:'Projects'};
-let iType = 'All';
-const post = (p, feat) => { const ext = p.link ? p.link : p.url; return `<article class="post${feat ? ' featured' : ''}"><span class="type">${esc(TL[p.type] || p.type)} · ${esc(p.src)}</span><h3><a href="${esc(ext)}">${esc(p.title)}</a></h3><div class="who">${esc(p.who)}</div><p>${esc(p.sum)}</p>${tagHTML(p.wg)}<div class="meta"><span>${CAL}${esc(p.when)}, ${esc(p.time)} GMT+8</span><span>${CLK}${p.mins} min read</span><span>${EYE}${fmt(p.reads)} reads</span>${p.link ? `<span><a href="${esc(p.url)}">Source</a></span>` : ''}${p.pdf ? `<span><a href="${esc(p.pdf)}">PDF</a></span>` : ''}</div></article>`; };
+let iType = 'All', iWG = '';
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+INS.forEach(p => { p.id = p.id || slug(p.title); p.live = 0; });
+const readsOf = p => (p.baseReads || 0) + (p.live || 0);
+const showReads = () => INS.some(p => readsOf(p) > 0);
+const post = (p, feat) => { const ext = p.link ? p.link : p.url; return `<article class="post${feat ? ' featured' : ''}"><span class="type">${esc(TL[p.type] || p.type)} · ${esc(p.src)}</span><h3><a href="${esc(ext)}" data-read="${p.id}">${esc(p.title)}</a></h3><div class="who">${esc(p.who)}</div><p>${esc(p.sum)}</p>${tagHTML(p.wg)}<div class="meta"><span>${CAL}${esc(p.when)}${p.time ? `, ${esc(p.time)} GMT+8` : ''}</span><span>${CLK}${p.mins} min read</span>${readsOf(p) > 0 ? `<span>${EYE}${fmt(readsOf(p))} ${readsOf(p) === 1 ? 'read' : 'reads'}</span>` : ''}${p.link ? `<span><a href="${esc(p.url)}" data-read="${p.id}">Source</a></span>` : ''}${p.pdf ? `<span><a href="${esc(p.pdf)}" data-read="${p.id}">PDF</a></span>` : ''}${p.dl ? `<span><a href="${esc(p.dl)}" data-read="${p.id}">Download</a></span>` : ''}</div></article>`; };
 const renderIns = () => {
   const q = $('#iq').value.trim().toLowerCase(), s = $('#isort').value;
-  let L = INS.filter(p => (iType === 'All' || p.type === iType) && (!q || (p.title + p.who + p.sum + p.src).toLowerCase().includes(q)));
-  L.sort(s === 'reads' ? (a,b) => b.reads - a.reads : (a,b) => b.d.localeCompare(a.d) || b.time.localeCompare(a.time));
-  if (s === 'new' && iType === 'All' && !q) L.sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  $('#ins').innerHTML = L.length ? L.map((p,i) => post(p, i === 0 && iType === 'All' && !q && s === 'new' && p.featured)).join('') : '<div class="empty" style="grid-column:1/-1">No insights match. Try another filter.</div>';
+  let L = INS.filter(p => (iType === 'All' || p.type === iType) && (!iWG || p.wg.includes(iWG)) && (!q || (p.title + p.who + p.sum + p.src).toLowerCase().includes(q)));
+  L.sort(s === 'reads' ? (a,b) => readsOf(b) - readsOf(a) || b.d.localeCompare(a.d) : (a,b) => b.d.localeCompare(a.d));
+  const plain = s === 'new' && iType === 'All' && !iWG && !q;
+  if (plain) L.sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  $('#ins').innerHTML = L.length ? L.map((p,i) => post(p, i === 0 && plain && p.featured)).join('') : '<div class="empty" style="grid-column:1/-1">No insights match. Try another filter.</div>';
+  $('#isort').querySelector('[value=reads]').hidden = !showReads();
 };
-$('#typechips').innerHTML = TYPES.map(t => `<button class="chip" data-t="${t}" aria-pressed="${t === 'All'}">${TL[t]}</button>`).join('');
+const renderHomeIns = () => { $('#home-ins').innerHTML = INS.slice().filter(p => p.d <= new Date().toISOString().slice(0,10)).sort((a,b) => b.d.localeCompare(a.d)).slice(0,4).map(p => post(p,false)).join(''); };
+$('#typechips').innerHTML = '<span class="small muted" style="min-width:5.5em">Type</span>' + TYPES.map(t => `<button class="chip" data-t="${t}" aria-pressed="${t === 'All'}">${TL[t]}</button>`).join('');
+$('#themechips').innerHTML = '<span class="small muted" style="min-width:5.5em">Thematic area</span>' + [['','All areas'],...WG.map(w => [w.id,w.name])].map(([id,n]) => `<button class="chip" data-w="${id}" aria-pressed="${id === ''}">${esc(n)}</button>`).join('');
 $('#typechips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; iType = b.dataset.t; document.querySelectorAll('#typechips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderIns(); });
+$('#themechips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; iWG = b.dataset.w; document.querySelectorAll('#themechips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderIns(); });
 $('#iq').addEventListener('input', renderIns); $('#isort').addEventListener('change', renderIns);
-$('#metric-note').textContent = SAMPLE_METRICS ? 'Dates are as published. Posting times and read counts are sample figures until site analytics are connected.' : 'Read counts are updated from site analytics.';
-renderIns();
-$('#home-ins').innerHTML = INS.slice().filter(p => p.d <= '2026-11-27').sort((a,b) => b.d.localeCompare(a.d)).slice(0,4).map(p => post(p,false)).join('');
+$('#metric-note').textContent = AB_NS ? 'Dates are as first published by the source. Read counts show how many visitors opened each item from this website.' : 'Dates are as first published by the source.';
+renderIns(); renderHomeIns();
+/* Abacus read counter (no account): one read per item per visitor session, counted when the item is opened from this site. */
+if (AB_NS) {
+  const okKey = k => /^[A-Za-z0-9_.-]{3,64}$/.test(k);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-read]'); if (!a) return;
+    const k = a.dataset.read; if (!okKey(k)) return;
+    let seen = false; try { seen = sessionStorage.getItem('r:' + k) === '1'; sessionStorage.setItem('r:' + k, '1'); } catch (x) {}
+    if (seen) return;
+    const p = INS.find(i => i.id === k); if (p) p.live += 1;
+    fetch(`${AB}/hit/${AB_NS}/${k}`, {keepalive: true}).catch(() => {});
+  });
+  Promise.all(INS.filter(p => okKey(p.id)).map(p => fetch(`${AB}/get/${AB_NS}/${p.id}`).then(r => r.ok ? r.json() : {value: 0}).then(j => { p.live = Math.max(p.live, +j.value || 0); }).catch(() => {}))).then(() => { renderIns(); renderHomeIns(); });
+}
 
 /* --- member directory --- */
 let fWG = '';
@@ -631,6 +664,7 @@ const setWG = id => { fWG = id; document.querySelectorAll('#wgchips .chip').forE
 $('#wgchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setWG(b.dataset.wg); });
 ['#q','#f-country','#f-region'].forEach(s => $(s).addEventListener(s === '#q' ? 'input' : 'change', renderDir));
 document.addEventListener('click', e => { const a = e.target.closest('a[data-wg]'); if (a) setWG(a.dataset.wg); });
+document.addEventListener('click', e => { const a = e.target.closest('a[data-member]'); if (!a) return; $('#q').value = a.dataset.member; $('#f-country').value = ''; $('#f-region').value = ''; setWG(''); setTimeout(() => $('#dir').scrollIntoView({behavior:'smooth', block:'start'}), 120); });
 renderDir();
 
 /* --- map --- */
