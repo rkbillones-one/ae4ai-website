@@ -615,7 +615,7 @@ const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replac
 INS.forEach(p => { p.id = p.id || slug(p.title); p.live = 0; });
 const readsOf = p => (p.baseReads || 0) + (p.live || 0);
 const showReads = () => INS.some(p => readsOf(p) > 0);
-const post = (p, feat) => { const ext = p.link ? p.link : p.url; return `<article class="post${feat ? ' featured' : ''}"><span class="type">${esc(TL[p.type] || p.type)} · ${esc(p.src)}</span><h3><a href="${esc(ext)}" data-read="${p.id}">${esc(p.title)}</a></h3><div class="who">${esc(p.who)}</div><p>${esc(p.sum)}</p>${tagHTML(p.wg)}<div class="meta"><span>${CAL}${esc(p.when)}${p.time ? `, ${esc(p.time)} GMT+8` : ''}</span><span>${CLK}${p.mins} min read</span>${readsOf(p) > 0 ? `<span>${EYE}${fmt(readsOf(p))} ${readsOf(p) === 1 ? 'read' : 'reads'}</span>` : ''}${p.link ? `<span><a href="${esc(p.url)}" data-read="${p.id}">Source</a></span>` : ''}${p.pdf ? `<span><a href="${esc(p.pdf)}" data-read="${p.id}">PDF</a></span>` : ''}${p.dl ? `<span><a href="${esc(p.dl)}" data-read="${p.id}">Download</a></span>` : ''}</div></article>`; };
+const post = (p, feat) => { const ext = p.link ? p.link : p.url; return `<article class="post${feat ? ' featured' : ''}"><span class="type">${esc(TL[p.type] || p.type)} · ${esc(p.src)}</span><h3><a href="${esc(ext)}" data-read="${p.id}"${/^https?:/.test(ext) ? ' target="_blank" rel="noopener"' : ''}>${esc(p.title)}</a></h3><div class="who">${esc(p.who)}</div><p>${esc(p.sum)}</p>${tagHTML(p.wg)}<div class="meta"><span>${CAL}${esc(p.when)}${p.time ? `, ${esc(p.time)} GMT+8` : ''}</span><span>${CLK}${p.mins} min read</span>${readsOf(p) > 0 ? `<span>${EYE}${fmt(readsOf(p))} ${readsOf(p) === 1 ? 'read' : 'reads'}</span>` : ''}${p.link ? `<span><a href="${esc(p.url)}" data-read="${p.id}" target="_blank" rel="noopener">Source</a></span>` : ''}${p.pdf ? `<span><a href="${esc(p.pdf)}" data-read="${p.id}" target="_blank" rel="noopener">PDF</a></span>` : ''}${p.dl ? `<span><a href="${esc(p.dl)}" data-read="${p.id}" target="_blank" rel="noopener">Download</a></span>` : ''}</div></article>`; };
 const renderIns = () => {
   const q = $('#iq').value.trim().toLowerCase(), s = $('#isort').value;
   let L = INS.filter(p => (iType === 'All' || p.type === iType) && (!iWG || p.wg.includes(iWG)) && (!q || (p.title + p.who + p.sum + p.src).toLowerCase().includes(q)));
@@ -636,15 +636,21 @@ renderIns(); renderHomeIns();
 /* Abacus read counter (no account): one read per item per visitor session, counted when the item is opened from this site. */
 if (AB_NS) {
   const okKey = k => /^[A-Za-z0-9_.-]{3,64}$/.test(k);
+  const rerender = () => { renderIns(); renderHomeIns(); };
+  const loadCounts = () => Promise.all(INS.filter(p => okKey(p.id)).map(p => fetch(`${AB}/get/${AB_NS}/${p.id}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {value: 0}).then(j => { p.live = Math.max(p.live, +j.value || 0); }).catch(() => {}))).then(rerender);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-read]'); if (!a) return;
     const k = a.dataset.read; if (!okKey(k)) return;
     let seen = false; try { seen = sessionStorage.getItem('r:' + k) === '1'; sessionStorage.setItem('r:' + k, '1'); } catch (x) {}
     if (seen) return;
     const p = INS.find(i => i.id === k); if (p) p.live += 1;
-    fetch(`${AB}/hit/${AB_NS}/${k}`, {keepalive: true}).catch(() => {});
+    fetch(`${AB}/hit/${AB_NS}/${k}`, {keepalive: true, cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (p && j && +j.value) { p.live = Math.max(p.live, +j.value); rerender(); } }).catch(() => {});
+    setTimeout(rerender, 0);
   });
-  Promise.all(INS.filter(p => okKey(p.id)).map(p => fetch(`${AB}/get/${AB_NS}/${p.id}`).then(r => r.ok ? r.json() : {value: 0}).then(j => { p.live = Math.max(p.live, +j.value || 0); }).catch(() => {}))).then(() => { renderIns(); renderHomeIns(); });
+  /* Refresh counts when a visitor comes back to the page (back button or returning to the tab). */
+  window.addEventListener('pageshow', e => { if (e.persisted) loadCounts(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadCounts(); });
+  loadCounts();
 }
 
 /* --- member directory --- */
